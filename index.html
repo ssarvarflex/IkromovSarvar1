@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mening Ilovalarim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+ 
+<!-- TOPBAR -->
+<div class="topbar">
+  <button class="back-btn hidden" id="backBtn" onclick="goHome()">&#8592;</button>
+  <div class="topbar-title" id="topTitle">Men<em>ing</em> Ilovalarim</div>
+  <button class="theme-btn" onclick="toggleTheme()">&#127763;</button>
+</div>
+ 
+<!-- HOME -->
+<div class="page" id="pg-home">
+  <div class="home-title">
+    <h1>Men<em>ing</em> Ilovalarim</h1>
+    <p>Qaysi ilovani ochmoqchisiz?</p>
+  </div>
+  <div class="app-grid">
+    <div class="app-card c1" onclick="goTo('pg-todo','&#9989; TaskFlow')">
+      <span class="card-icon">&#9989;</span>
+      <span class="card-label">Todolist</span>
+    </div>
+    <div class="app-card c2" onclick="goTo('pg-contact','&#128140; Kontaktlar')">
+      <span class="card-icon">&#128140;</span>
+      <span class="card-label">Contact</span>
+    </div>
+    <div class="app-card c3" onclick="goTo('pg-calc','&#129518; Kalkulyator')">
+      <span class="card-icon">&#129518;</span>
+      <span class="card-label">Kalkulyator</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- CONTACT -->
+<div class="page" id="pg-contact">
+  <div class="contact-wrap">
+    <header>
+      <h2>My Contacts</h2>
+    </header>
+    <div class="inp-group">
+      <input class="c-input" type="text" id="cName" placeholder="To'liq ism" autocomplete="off">
+    </div>
+    <div class="inp-group">
+      <input class="c-input" type="text" id="cPhone" placeholder="+998 90 123 45 67" autocomplete="off">
+    </div>
+    <button id="addBtn" onclick="addContact()">Kontaktni Qo'shish</button>
+    <div id="contactList"></div>
+  </div>
+</div>
+ 
+<!-- TODO -->
+<div class="page" id="pg-todo">
+  <div class="todo-app">
+    <div class="t-header">
+      <div>
+        <h1>Task<span>Flow</span></h1>
+        <p>Vazifalar menedjeri</p>
+      </div>
+    </div>
+    <div class="t-stats">
+      <div class="t-stat"><div class="t-stat-n" id="tTotal">0</div><div class="t-stat-l">Jami</div></div>
+      <div class="t-stat"><div class="t-stat-n dc" id="tDone">0</div><div class="t-stat-l">Bajarildi</div></div>
+      <div class="t-stat"><div class="t-stat-n pc" id="tPend">0</div><div class="t-stat-l">Qoldi</div></div>
+    </div>
+    <div class="t-prog">
+      <div class="t-prog-hdr"><span>Progress</span><span id="tPct">0%</span></div>
+      <div class="t-prog-bar"><div class="t-prog-fill" id="tFill" style="width:0%"></div></div>
+    </div>
+    <div class="t-input-area">
+      <div class="t-input-row">
+        <input class="t-task-input" id="tInput" type="text" placeholder="Yangi vazifa kiriting...">
+        <select class="t-pri-sel" id="tPri">
+          <option value="medium">&#9889; O'rta</option>
+          <option value="high">&#128308; Yuqori</option>
+          <option value="low">&#128994; Past</option>
+        </select>
+        <button class="t-add-btn" onclick="tAdd()">+</button>
+      </div>
+    </div>
+    <div class="t-search-wrap">
+      <span class="t-search-icon">&#128269;</span>
+      <input class="t-search-input" id="tSearch" type="text" placeholder="Vazifalarni qidiring..." oninput="tRender()">
+    </div>
+    <div class="t-filters">
+      <button class="t-f-btn active" onclick="tFilter('all',this)">Barchasi</button>
+      <button class="t-f-btn" onclick="tFilter('active',this)">Faol</button>
+      <button class="t-f-btn" onclick="tFilter('done',this)">Bajarilgan</button>
+    </div>
+    <div class="t-list" id="tList"></div>
+    <div class="t-bottom">
+      <span class="t-cnt-lbl" id="tCntLbl">0 ta vazifa</span>
+      <button class="t-clear-btn" onclick="tClearDone()">&#10003; Bajarilganlarni o'chir</button>
+    </div>
+  </div>
+  <div class="t-toast" id="tToast"></div>
+</div>
+ 
+<!-- CALC -->
+<div class="page" id="pg-calc">
+  <div class="calc-box">
+    <div class="c-label">&#9670; Kalkulyator v2</div>
+    <div class="c-disp">
+      <div class="c-expr" id="cExpr"></div>
+      <div class="c-main" id="cDisp">0</div>
+    </div>
+    <div class="c-grid">
+      <button class="cb cb-clr" onclick="cClear()">AC</button>
+      <button class="cb cb-fn"  onclick="cSign()">+/&#8722;</button>
+      <button class="cb cb-fn"  onclick="cPct()">%</button>
+      <button class="cb cb-op"  onclick="cOp('/')">&#247;</button>
+      <button class="cb cb-num" onclick="cNum('7')">7</button>
+      <button class="cb cb-num" onclick="cNum('8')">8</button>
+      <button class="cb cb-num" onclick="cNum('9')">9</button>
+      <button class="cb cb-op"  onclick="cOp('*')">&#215;</button>
+      <button class="cb cb-num" onclick="cNum('4')">4</button>
+      <button class="cb cb-num" onclick="cNum('5')">5</button>
+      <button class="cb cb-num" onclick="cNum('6')">6</button>
+      <button class="cb cb-op"  onclick="cOp('-')">&#8722;</button>
+      <button class="cb cb-num" onclick="cNum('1')">1</button>
+      <button class="cb cb-num" onclick="cNum('2')">2</button>
+      <button class="cb cb-num" onclick="cNum('3')">3</button>
+      <button class="cb cb-op"  onclick="cOp('+')">+</button>
+      <button class="cb cb-num cb-zero" onclick="cNum('0')">0</button>
+      <button class="cb cb-num" onclick="cDot()">.</button>
+      <button class="cb cb-eq"  onclick="cCalc()">=</button>
+    </div>
+    <div class="c-hist-tog" id="cHistTog" onclick="cHistToggle()">
+      <span>Tarix</span>
+      <span class="arr">&#9662;</span>
+    </div>
+    <div class="c-hist-list" id="cHistList">
+      <div class="c-hist-empty" id="cHistEmpty">Hali hech narsa yo'q</div>
+    </div>
+  </div>
+</div>
+ 
+<script src="script.js"></script>
+</body>
+</html>
+ 
